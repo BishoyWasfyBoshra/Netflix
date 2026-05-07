@@ -15,8 +15,8 @@ class HomeCubit extends Cubit <HomeStates> {
 
     try {
       final response = await dio.get('https://api.themoviedb.org/3/movie/now_playing?api_key=87903828b97a85b50c60fb3bbd960c55');
-      final result = MovieModel.fromJson(response.data);
-      emit(HomeSuccessState(movies: result));
+      final nowPlayinResult = MovieModel.fromJson(response.data);
+      emit(HomeSuccessState(nowPlayingMovies: nowPlayinResult));
 
     }
     catch(e){
@@ -30,8 +30,8 @@ class HomeCubit extends Cubit <HomeStates> {
 
     try {
       final response2 = await dio.get('https://api.themoviedb.org/3/movie/popular?api_key=87903828b97a85b50c60fb3bbd960c55');
-      final result2 = MovieModel.fromJson(response2.data);
-      emit(HomeSuccessState(movies: result2));
+      final popularResult = MovieModel.fromJson(response2.data);
+      emit(HomeSuccessState(popularMovies: popularResult));
 
     }
     catch(e){

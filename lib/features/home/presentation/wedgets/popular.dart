@@ -46,7 +46,7 @@ class Popular extends StatelessWidget {
                         onTap: (){
                           Navigator.push(context, MaterialPageRoute(builder: (context)=>MovieDetails()));
                         },
-                        child: Image.network('https://image.tmdb.org/t/p/w500${state.movies.results![index].posterPath!}'),
+                        child: Image.network('https://image.tmdb.org/t/p/w500${state.popularMovies!.results![index].posterPath!}'),
                       ),
                     );
                   },

@@ -7,8 +7,9 @@ class HomeInitialState extends HomeStates {}
 class HomeLoadingState extends HomeStates {}
 
 class HomeSuccessState extends HomeStates {
-  MovieModel movies ;
-  HomeSuccessState({required this.movies});
+  MovieModel? nowPlayingMovies ;
+  MovieModel? popularMovies ;
+  HomeSuccessState({this.nowPlayingMovies,this.popularMovies});
 }
 
 class HomeErrorState extends HomeStates {
